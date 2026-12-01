@@ -1,0 +1,51 @@
+name: Toolshop E2E Tests (Docker / Remote)
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  e2e-tests:
+    runs-on: ubuntu-latest
+
+    services:
+      selenium-chrome:
+        image: selenium/standalone-chrome:latest
+        ports:
+          - 4444:4444
+        options: --shm-size=2g
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Wait for Selenium Grid
+        run: |
+          until curl -s http://localhost:4444/wd/hub/status | grep -q '"ready": true'; do
+            sleep 2
+          done
+
+      - name: Run TestNG suite with Maven
+        run: >
+          mvn clean test
+          -Dexecution.mode=remote
+          -Dremote.url=http://localhost:4444/wd/hub
+          -Dbrowser=CHROME
+
+      - name: Upload Allure results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results
+          path: target/allure-results
+          retention-days: 7
