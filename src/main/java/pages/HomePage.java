@@ -9,7 +9,6 @@ public class HomePage extends BasePage {
 
     private final By productCards = By.cssSelector("a.card[data-test^='product-']");
     private final By cardPriceRelative = By.cssSelector("[data-test='product-price']");
-    private final By cardNameRelative = By.cssSelector("[data-test='product-name']");
     private final ProductDetailsPage productPage = new ProductDetailsPage(driver);
 
 

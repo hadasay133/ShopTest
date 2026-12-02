@@ -4,6 +4,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import pages.BasePage;
 import pages.CartPage;
+import pages.HomePage;
 import pages.SignInPage;
 
 public class HeaderComponent extends BasePage {
@@ -31,6 +32,8 @@ public class HeaderComponent extends BasePage {
             case CART:
                 return new CartPage(driver);
 
+            case HOME:
+                return new HomePage(driver);
             default:
                 throw new IllegalArgumentException("Unknown link");
         }

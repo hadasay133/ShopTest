@@ -13,19 +13,17 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Comparator;
-import java.util.concurrent.atomic.AtomicBoolean;
 
 public abstract class BaseTest {
 
     protected static final String BASE_URL = "https://practicesoftwaretesting.com";
-    private static final String ALLURE_RESULTS_DIR = ".idea/allure-results";
-    private static final AtomicBoolean ALLURE_CLEANED = new AtomicBoolean(false);
+    private static final String ALLURE_RESULTS_DIR = "C:\\Users\\USER\\IdeaProjects\\ShopTest\\allure-results";
 
     protected WebDriver driver;
 
     @BeforeMethod(alwaysRun = true)
     protected void setUp() {
-        cleanAllureResultsOnce();
+        cleanAllureResults();
 
         String browserProp = System.getProperty("browser", "CHROME");
         BrowserType browserType = BrowserType.fromString(browserProp);
@@ -55,11 +53,7 @@ public abstract class BaseTest {
         }
     }
 
-    private static void cleanAllureResultsOnce() {
-        if (!ALLURE_CLEANED.compareAndSet(false, true)) {
-            return;
-        }
-
+    private static void cleanAllureResults() {
         Path resultsPath = Paths.get(ALLURE_RESULTS_DIR);
         if (!Files.exists(resultsPath)) {
             return;
