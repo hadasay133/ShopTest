@@ -1,23 +1,31 @@
 package pages;
 
-import dtoObjects.CustomerDTO;
+import dtoObjects.customer.CustomerDTO;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class SignUpPage extends BasePage {
-    private final By firstNameInput = By.id("firstName");
-    private final By lastNameInput = By.id("lastName");
-    private final By birthDateInput = By.id("birthDate");
-    private final By zipCodeInput = By.id("zipCode");
-    private final By houseNumberInput = By.id("houseNumber");
+    private final By firstNameInput = By.id("first_name");
+    private final By lastNameInput = By.id("last_name");
+    private final By birthDateInput = By.id("dob");
+    private final By zipCodeInput = By.id("postal_code");
+    private final By houseNumberInput = By.id("house_number");
+    private final By country = By.id("country");
     private final By streetInput = By.id("street");
     private final By cityInput = By.id("city");
     private final By districtInput = By.id("district");
     private final By phoneInput = By.id("phone");
     private final By emailInput = By.id("email");
     private final By passwordInput = By.id("password");
-    private final By registerButton = By.cssSelector("type='submit']");
-
+    private final By registerButton = By.cssSelector("button[type='submit']");
 
     public SignUpPage(WebDriver driver) {
         super(driver);
@@ -46,6 +54,32 @@ public class SignUpPage extends BasePage {
     private void fillStreet(String street) {
         sendKeysToElement(streetInput, street);
     }
+
+//    public Select getCountrySelect() {
+//
+//        WebElement dropdownElement = waitForVisible(country);
+//        return new Select(dropdownElement);
+//    }
+//
+//
+//    public void selectCountry(String optionValue) {
+//        clickOnElement(country);
+//        getCountrySelect().selectByValue(optionValue);
+//    }
+
+
+    public void selectCountry(String optionValue) {
+
+        WebElement dropdownElement = waitForVisible(country);
+
+        dropdownElement.click();
+
+        new WebDriverWait(driver, Duration.ofSeconds(5))
+                .until(ExpectedConditions.elementToBeClickable(dropdownElement));
+        Select select = new Select(dropdownElement);
+        select.selectByValue(optionValue);
+    }
+
 
     private void fillCity(String city) {
         sendKeysToElement(cityInput, city);
@@ -76,11 +110,10 @@ public class SignUpPage extends BasePage {
         fillFirstName(customerDTO.getFirstName());
         fillLastName(customerDTO.getLastName());
         fillBirthDate(customerDTO.getBirthDate().toString());
+        selectCountry(customerDTO.getCountry());
         fillZipCode(customerDTO.getZipCode());
         fillHouseNumber(customerDTO.getHouseNumber());
         fillStreet(customerDTO.getStreet());
-        fillCity(customerDTO.getCity());
-        fillDistrict(customerDTO.getDistrict());
         fillPhone(customerDTO.getPhone());
         fillEmail(customerDTO.getEmail());
         fillPassword(customerDTO.getPasswordHash());

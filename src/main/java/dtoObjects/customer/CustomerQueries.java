@@ -1,4 +1,4 @@
-package dtoObjects;
+package dtoObjects.customer;
 
 import java.sql.SQLException;
 

@@ -1,10 +1,10 @@
-package dtoObjects;
+package dtoObjects.customer;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.sql.Date;
+import java.time.LocalDate;
 
 @AllArgsConstructor
 @Getter
@@ -13,7 +13,7 @@ public class CustomerDTO {
 
     private String firstName;
     private String lastName;
-    private Date birthDate;
+    private LocalDate birthDate;
     private String country;
     private String zipCode;
     private String houseNumber;

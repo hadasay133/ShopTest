@@ -9,8 +9,7 @@ public class SignInPage extends BasePage {
     private final By addToCartBtn = By.cssSelector("[data-test='register-link']");
     private final By email = By.id("email");
     private final By password = By.id("password");
-    private final By logInButton = By.cssSelector("type='submit']");
-
+    private final By logInButton = By.cssSelector("button[type='submit']");
     public SignInPage(WebDriver driver) {
         super(driver);
     }

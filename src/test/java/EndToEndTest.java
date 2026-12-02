@@ -1,6 +1,4 @@
-import dtoObjects.CustomerDTO;
-import dtoObjects.CustomerUtils;
-import org.testng.annotations.BeforeMethod;
+import dtoObjects.customer.CustomerDTO;
 import org.testng.annotations.Test;
 import pages.CartPage;
 import pages.HomePage;
@@ -9,8 +7,8 @@ import pages.SignUpPage;
 import pages.components.HeaderComponent;
 import pages.components.NavigationLinks;
 
-import java.sql.Connection;
 import java.sql.SQLException;
+import java.time.LocalDate;
 
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
@@ -20,8 +18,8 @@ public class EndToEndTest extends BaseTest {
 
     @Test
     void shouldAddProductsByCountAndSelectPaymentMethod() throws SQLException {
-        CustomerUtils customerUtils = new CustomerUtils();
-        CustomerDTO customerDAO = customerUtils.getCustomerFromDB();
+        LocalDate birthDate = LocalDate.of(1990, 1, 1);
+        CustomerDTO customerDAO = new CustomerDTO("John", "Doe",birthDate , "IL", "12345", "1", "Main St", "Tel Aviv", "Tel Aviv", "1234567890", "ExampleFor@mgmail.com", "Qawsedrf12345678!");
         HeaderComponent headerComponent = new HeaderComponent(driver);
 
         SignInPage signInPage = (SignInPage) headerComponent.clickOnButton(NavigationLinks.SIGN_IN);
