@@ -40,3 +40,4 @@ build/
 
 ### Windows ###
 .idea/allure-results/
+/allure-results/
